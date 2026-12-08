@@ -21,7 +21,7 @@ jobs:
           yes | $SDKM --licenses > /dev/null || true
           $SDKM "platforms;android-35" "build-tools;35.0.0"
       - name: Unpack project
-        run: unzip -q "TITAN-1.4.0-source"*.zip
+        run: unzip -q "TITAN-1.4.1-source.zip"
       - name: Download Russian Vosk model
         working-directory: TITAN_RELEASE_CANDIDATE
         run: |
@@ -32,8 +32,8 @@ jobs:
         working-directory: TITAN_RELEASE_CANDIDATE
         run: |
           gradle --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk TITAN-1.4.0-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk TITAN-1.4.1-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: TITAN-1.4.0-debug-apk
-          path: TITAN_RELEASE_CANDIDATE/TITAN-1.4.0-debug.apk
+          name: TITAN-1.4.1-debug-apk
+          path: TIT
