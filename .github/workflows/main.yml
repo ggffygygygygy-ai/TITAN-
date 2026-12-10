@@ -21,7 +21,16 @@ jobs:
           yes | $SDKM --licenses > /dev/null || true
           $SDKM "platforms;android-35" "build-tools;35.0.0"
       - name: Unpack project
-        run: unzip -q "TITAN-1.11.1-source.zip"
+        run: |
+          echo "Files in repository:"
+          ls -la
+          ZIP=$(ls TITAN*.zip 2>/dev/null | head -1)
+          if [ -z "$ZIP" ]; then
+            echo "ERROR: no TITAN*.zip file found in the repository"
+            exit 1
+          fi
+          echo "Using archive: $ZIP"
+          unzip -q "$ZIP"
       - name: Download Russian Vosk model
         working-directory: TITAN_RELEASE_CANDIDATE
         run: |
