@@ -22,15 +22,11 @@ jobs:
           $SDKM "platforms;android-35" "build-tools;35.0.0"
       - name: Unpack project
         run: |
-          echo "Files in repository:"
-          ls -la
-          ZIP=$(ls TITAN*.zip 2>/dev/null | head -1)
-          if [ -z "$ZIP" ]; then
-            echo "ERROR: no TITAN*.zip file found in the repository"
-            exit 1
-          fi
+          ZIP=$(ls TITAN*.zip | sort -V | tail -1)
           echo "Using archive: $ZIP"
           unzip -q "$ZIP"
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' TITAN_RELEASE_CANDIDATE/app/build.gradle.kts)
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
       - name: Download Russian Vosk model
         working-directory: TITAN_RELEASE_CANDIDATE
         run: |
@@ -41,8 +37,8 @@ jobs:
         working-directory: TITAN_RELEASE_CANDIDATE
         run: |
           gradle --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk TITAN-1.13.0-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk TITAN-$VERSION-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: TITAN-1.13.0-debug-apk
-          path: TITAN_RELEASE_CANDIDATE/TITAN-1.13.0-debug.apk
+          name: TITAN-${{ env.VERSION }}-debug-apk
+          path: TITAN_RELEASE_CANDIDATE/TITAN-${{ env.VERSION }}-debug.apk
